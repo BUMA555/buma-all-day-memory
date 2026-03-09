@@ -110,8 +110,9 @@ Tell the user when:
 ## Bundled resources
 
 - `references/recovery-format.md` -> recommended handoff structure
-- `scripts/archive-session.ps1` -> placeholder archive flow
-- `scripts/restore-last-session.ps1` -> placeholder restore flow
+- `references/risk-triggers.md` -> when to trigger protection and what to read
+- `scripts/archive-session.ps1` -> archive and summary flow
+- `scripts/restore-last-session.ps1` -> handoff-first recovery flow
 
 ## Notes
 

@@ -1,5 +1,5 @@
 param(
-  [string]$ArchiveRoot = ".\\chat-archive"
+  [string]$ArchiveRoot = "D:\\OpenClaw\\buma-all-day-memory\\chat-archive"
 )
 
 $ErrorActionPreference = 'Stop'

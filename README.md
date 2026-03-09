@@ -110,12 +110,28 @@ This skill is designed to complement, not replace:
 
 ## Current status
 
-Initial public scaffold.
+Working early prototype.
 
 The repository currently contains:
 - the skill definition
 - a recovery format reference
-- placeholder scripts for archive and restore workflow
+- risk-trigger reference
+- a minimal archive script
+- a minimal restore script
+- a test flow proving archive -> handoff -> restore
+
+## Recommended archive root
+
+For this project, store the main rolling archive under:
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\`
+
+Suggested structure:
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\raw\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\core\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\daily\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\handoff\`
+
+This keeps large chat artifacts off the system drive and makes it easy to restore after model switches, API changes, and new sessions.
 
 ## Roadmap
 

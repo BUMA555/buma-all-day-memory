@@ -1,7 +1,8 @@
 param(
   [string]$InputFile,
-  [string]$ArchiveRoot = ".\\chat-archive",
-  [string]$SessionName = "manual-session"
+  [string]$ArchiveRoot = "D:\\OpenClaw\\buma-all-day-memory\\chat-archive",
+  [string]$SessionName = "manual-session",
+  [string]$RiskReason = "manual-backup"
 )
 
 $ErrorActionPreference = 'Stop'
@@ -43,6 +44,7 @@ $summary = @(
   "",
   "- Date: $day",
   "- Session: $SessionName",
+  "- Risk trigger: $RiskReason",
   "- Source: $InputFile",
   "- Total lines: $($lines.Count)",
   "",
@@ -60,6 +62,7 @@ $handoff = @(
   "",
   "- Latest session: $SessionName",
   "- Date: $day",
+  "- Risk trigger: $RiskReason",
   "- Core summary: $(Split-Path $corePath -Leaf)",
   "",
   "## Continue From Here",
