@@ -2,6 +2,8 @@ param(
   [string]$ArchiveRoot = ".\\chat-archive"
 )
 
-Write-Output "Restore placeholder"
-Write-Output "ArchiveRoot: $ArchiveRoot"
-Write-Output "Implement handoff-first recovery logic here."
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$handoffPath = Join-Path $ArchiveRoot 'handoff\\latest-handoff.md'
+if (-not (Test-Path $handoffPath)) { throw "Handoff file not found: $handoffPath" }
+Get-Content -Path $handoffPath -Encoding UTF8
