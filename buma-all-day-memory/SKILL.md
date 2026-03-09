@@ -122,6 +122,7 @@ Tell the user when:
 
 - `references/recovery-format.md` -> recommended handoff structure
 - `references/risk-triggers.md` -> when to trigger protection and what to read
+- `references/agent-map.md` -> main session and per-agent archive keys
 - `scripts/archive-session.ps1` -> archive and summary flow
 - `scripts/restore-last-session.ps1` -> handoff-first recovery flow
 

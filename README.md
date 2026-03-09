@@ -130,10 +130,13 @@ Suggested structure:
 - `D:\OpenClaw\buma-all-day-memory\chat-archive\main\core\`
 - `D:\OpenClaw\buma-all-day-memory\chat-archive\main\daily\`
 - `D:\OpenClaw\buma-all-day-memory\chat-archive\main\handoff\`
-- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\<agent-name>\raw\`
-- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\<agent-name>\core\`
-- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\<agent-name>\daily\`
-- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\<agent-name>\handoff\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\hr-director\...`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\marketing-agent\...`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\content-agent\...`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\sales-agent\...`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\solution-agent\...`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\research-agent\...`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\delivery-agent\...`
 - `D:\OpenClaw\buma-all-day-memory\chat-archive\global\`
 
 This keeps large chat artifacts off the system drive and makes it easy to restore after model switches, API changes, and new sessions.
