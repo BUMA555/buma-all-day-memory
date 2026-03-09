@@ -27,6 +27,17 @@ Use these events as memory-protection triggers.
 
 ## Required behavior on explicit full-history request
 If the user explicitly asks for all chat records or asks to recall everything:
-- read from `D:\OpenClaw\buma-all-day-memory\chat-archive\raw\`
+- main session phrase `调用全天聊天记录` -> read from `D:\OpenClaw\buma-all-day-memory\chat-archive\main\raw\`
+- agent phrase `调用<agent-name>全天聊天记录` -> read only from that agent's `raw\`
 - summarize before replying
 - avoid dumping giant raw files unless the user explicitly wants verbatim output
+
+## Required behavior on normal recovery
+On normal recovery, do not read raw chat first.
+Use this order:
+1. `memory-optimizer`
+2. `self-improving`
+3. `handoff`
+4. `daily`
+5. `core`
+6. `raw` only with explicit user command or severe recall failure

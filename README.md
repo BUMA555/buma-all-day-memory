@@ -126,12 +126,36 @@ For this project, store the main rolling archive under:
 - `D:\OpenClaw\buma-all-day-memory\chat-archive\`
 
 Suggested structure:
-- `D:\OpenClaw\buma-all-day-memory\chat-archive\raw\`
-- `D:\OpenClaw\buma-all-day-memory\chat-archive\core\`
-- `D:\OpenClaw\buma-all-day-memory\chat-archive\daily\`
-- `D:\OpenClaw\buma-all-day-memory\chat-archive\handoff\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\main\raw\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\main\core\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\main\daily\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\main\handoff\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\<agent-name>\raw\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\<agent-name>\core\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\<agent-name>\daily\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\agents\<agent-name>\handoff\`
+- `D:\OpenClaw\buma-all-day-memory\chat-archive\global\`
 
 This keeps large chat artifacts off the system drive and makes it easy to restore after model switches, API changes, and new sessions.
+
+## Default restore policy
+
+Do not load full-day raw chat by default.
+
+Default restore order:
+1. `memory-optimizer` outputs and compressed memory guidance
+2. `self-improving` hot memory and relevant domain/project memory
+3. latest `handoff`
+4. latest `daily`
+5. latest `core`
+6. raw chat only when the user explicitly requests it
+
+Explicit recall phrases:
+- `调用全天聊天记录` -> load the main chat raw archive
+- `调用小马全天聊天记录` -> load only that agent's raw archive
+- `调用小马核心记忆` -> load only that agent's compressed memory layers
+
+This keeps token cost low while still preserving a full fallback archive.
 
 ## Roadmap
 

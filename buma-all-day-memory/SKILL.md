@@ -70,12 +70,23 @@ Actions:
 ## Recovery order
 
 On next-session restore, read in this order:
-1. latest file from `chat-archive/handoff/`
-2. latest file from `chat-archive/daily/`
-3. latest file from `chat-archive/core/`
-4. raw archive only if needed
+1. `memory-optimizer` outputs and compressed memory guidance
+2. `self-improving` hot memory and only the smallest relevant domain or project files
+3. latest file from `chat-archive/main/handoff/` or the current agent's `handoff/`
+4. latest file from `chat-archive/main/daily/` or the current agent's `daily/`
+5. latest file from `chat-archive/main/core/` or the current agent's `core/`
+6. raw archive only if the user explicitly requests it or summaries are clearly insufficient
 
 Do not load raw chat by default unless the compact summaries are insufficient.
+
+## Explicit recall commands
+
+Treat these as high-priority recall commands:
+- `调用全天聊天记录` -> load the main chat raw archive
+- `调用<agent-name>全天聊天记录` -> load only that agent's raw archive
+- `调用<agent-name>核心记忆` -> load only that agent's compressed memory layers
+
+If recall still looks incomplete after compressed memory recovery, tell the user that recovery may be partial before reading raw archives.
 
 ## Handoff format
 
